@@ -160,9 +160,9 @@ if CACHE_ENABLED:
     }
 
 CELERY_BEAT_SCHEDULE = {
-    "deactivate-inactive-users-daily": {
-        "task": "users.tasks.deactivate_inactive_users",
-        "schedule": crontab(minute='*'),  # каждую минуту
+    'send-habit-reminders-every-minute': {
+        'task': 'habits.tasks.check_and_send_reminders',
+        'schedule': crontab(minute='*'),
     },
 }
 
